@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUCIAN — Live Stranger Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR: Additional App & Sub-App Entry -->
+    <aside class="left-rail" aria-label="App Navigation">
+      <div class="rail-brand">
+        <span class="rail-dot"></span>
+        <span>HUB</span>
+      </div>
+
+      <nav class="rail-nav">
+        <a
+  id="mainAppLink"
+  class="rail-link"
+  href="https://mymensinghcollegestrangerschat.tarifsarker1.workers.dev/"
+  data-href="https://mymensinghcollegestrangerschat.tarifsarker1.workers.dev/"
+  target="_top"
+  rel="noopener noreferrer"
+>
+  <span>Mymensingh College Strangers.chat</span>
+  <small>Additional</small>
+</a>
+
+        <button id="railHomeBtn" class="rail-link active" type="button">
+          <span>AUCIAN Home</span>
+          <small>Stage 01 · Entry</small>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- MAIN STAGE -->
+    <main class="main-stage">
+      <button class="host-trigger" id="openHostBtn" type="button">Host</button>
+
+      <!-- STAGE 01: ENTRY -->
+      <section id="stage1" class="glass-card">
+        <div class="brand">
+          <div class="brand-logo">AUCIAN</div>
+          <div class="brand-sup">Agricultural University College </div>
+          <div class="brand-sub">Real-Time Stranger Chat</div>
+        </div>
+
+        <div id="maintenanceBanner" class="notice-box hidden">
+          Site is currently in Maintenance Mode.
+        </div>
+
+        <div class="field">
+          <label for="nickname">Nickname</label>
+          <input type="text" id="nickname" placeholder="Tanvir@aucian" maxlength="20" />
+        </div>
+
+        <div class="field">
+          <label for="year">Academic Year</label>
+          <select id="year">
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="HSC Candidate">HSC Candidate</option>
+            <option value="Alumni / Other">Alumni / Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="area">Mymensingh Upazila / Area</label>
+          <select id="area">
+            <option value="Mymensingh Sadar">Mymensingh Sadar</option>
+            <option value="Trishal">Trishal</option>
+            <option value="Bhaluka">Bhaluka</option>
+            <option value="Gaffargaon">Gaffargaon</option>
+            <option value="Muktagachha">Muktagachha</option>
+            <option value="Fulbaria">Fulbaria</option>
+            <option value="Gauripur">Gauripur</option>
+            <option value="Ishwarganj">Ishwarganj</option>
+            <option value="Nandail">Nandail</option>
+            <option value="Phulpur">Phulpur</option>
+            <option value="Tarakanda">Tarakanda</option>
+            <option value="Haluaghat">Haluaghat</option>
+            <option value="Dhobaura">Dhobaura</option>
+            <option value="Jamalpur">Jamalpur</option>
+            <option value="Tangail">Tangail</option>
+            <option value="Netrokona">Netrokona</option>
+            <option value="Sherpur">Sherpur</option>
+            <option value="Kishoreganj">Kishoreganj</option>
+          </select>
+        </div>
+
+        <button class="btn btn-gold" id="enterBtn" type="button">Start Chatting </button>
+        <p class="live-note">
+          Live Online Now: <strong id="loginOnlineCount">0</strong>
+        </p>
+      </section>
+
+      <!-- STAGE 02: CHAT -->
+      <section id="stage2" class="glass-card chat-card hidden">
+        <div class="chat-header">
+          <div>
+            <div class="chat-title">AUCIAN</div>
+            <div class="me-label" id="meLabel"></div>
+          </div>
+          <div class="stats">
+            <span><span class="dot"></span><strong id="onlineCount">0</strong> Online</span>
+            <span><strong id="inChatCount">0</strong> In Chat</span>
+          </div>
+        </div>
+
+        <div class="status-bar">
+          <span id="matchStatus">Waiting for a stranger...</span>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="chat-actions">
+          <button class="btn btn-gold" id="nextBtn" type="button">Next</button>
+          <a id="communityLinkBtn" class="btn btn-community" href="https://example.com" target="_blank" rel="noopener noreferrer">Community</a>
+          <button class="btn btn-outline" id="endBtn" type="button">End</button>
+          <button class="btn btn-danger" id="reportBtn" type="button">Report</button>
+        </div>
+
+        <div class="chat-input-row">
+          <input type="text" id="msgInput" placeholder="Type a real message..." />
+          <button class="btn btn-gold" id="sendBtn" type="button">Send</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- HOST MODAL -->
+  <div id="hostModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Host Control Panel</h3>
+        <button class="btn btn-outline btn-mini" id="closeHostBtn" type="button">✕</button>
+      </div>
+
+      <div id="hostAuthView">
+        <div class="field">
+          <label for="hostPassInput">Host Password</label>
+          <input type="password" id="hostPassInput" placeholder="Enter host password" />
+        </div>
+        <button class="btn btn-gold" id="unlockHostBtn" type="button">Unlock Panel</button>
+      </div>
+
+      <div id="hostControlsView" class="hidden">
+        <div class="toggle-row">
+          <span>Enable Stranger Chat</span>
+          <input type="checkbox" id="toggleChat" checked />
+        </div>
+        <div class="toggle-row">
+          <span>Maintenance Mode</span>
+          <input type="checkbox" id="toggleMaintenance" />
+        </div>
+        <div class="toggle-row">
+          <span>Show Community Button</span>
+          <input type="checkbox" id="toggleCommunity" checked />
+        </div>
+        <div class="toggle-row">
+          <span>Allow Slang Words</span>
+          <input type="checkbox" id="toggleSlang" />
+        </div>
+        <div class="toggle-row">
+          <span>Allow Links / URLs</span>
+          <input type="checkbox" id="toggleLinks" />
+        </div>
+        <div class="toggle-row">
+          <span>Allow Phone Numbers</span>
+          <input type="checkbox" id="togglePhones" />
+        </div>
+
+        <div class="field top-gap">
+          <label for="communityUrlInput">special link </label>
+          <input type="url" id="communityUrlInput" placeholder="https://..." />
+        </div>
+        <button class="btn btn-gold" id="saveHostSettingsBtn" type="button">Save & Update Live Button</button>
+
+        <div class="section-gap">
+          <label class="section-label">Moderation & Report Logs</label>
+          <div class="log-box" id="auditLog">No logs yet.</div>
+        </div>
+
+        <div class="section-gap">
+          <label class="section-label">Saved Chat Archives</label>
+          <div class="log-box" id="chatArchiveBox">No saved chats yet.</div>
+        </div>
+
+        <div class="section-gap">
+          <label class="section-label">Selected Session Messages</label>
+          <div class="log-box" id="archiveMessagesBox">Click any saved session above to read messages.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>  
